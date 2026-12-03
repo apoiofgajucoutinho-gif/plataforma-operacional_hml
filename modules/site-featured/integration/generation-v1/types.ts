@@ -1,0 +1,46 @@
+/** Local-only generation protocol. Independent from the frozen articles/C1 contracts. */
+export type Json = null | boolean | number | string | Json[] | { [key: string]: Json };
+export type Operation = "publish" | "pause" | "resume";
+export type State = "validado" | "preparado" | "ativacao_reservada" | "ativado" | "a_conciliar" | "servido_verificado" | "confirmado_pelo_sistema";
+export type Outcome = "progress" | "inconclusive" | "failed" | "awaiting-system-acceptance" | "accepted" | "rejected";
+export type PublicItem = {
+  id: string; versao_publicacao: string; tipo: string; status: "publicado"; titulo: string; descricao: string;
+  imagem_url: string | null; imagem_alt: string | null; indicadores: string[];
+  cta_primario_label: string; cta_primario_url: string; cta_secundario_label: string | null; cta_secundario_url: string | null;
+  inicio_em: string; fim_em: string; prioridade: number;
+};
+export type Approval = { schemaVersion: 1; resourceId: string; publicItem: PublicItem; mediaSha256: string | null; rightsRef: string | null; clinicalPolicyRef: string | null };
+export type Campaign = { revisionId: string; approvedRevisionSha256: string; approvalRef: string; approval: Approval };
+export type Exclusion = { publicId: string; reason: "paused"; decisionRef: string };
+export type Catalog = { schemaVersion: 1; resourceId: string; campaigns: Campaign[]; exclusions: Exclusion[] };
+export type Media = { path: string; sha256: string; byteLength: number; contentType: string };
+export type Generation = { schemaVersion: 1; resourceId: string; generationId: string; catalogSha256: string; mediaInventorySha256: string };
+export type Head = { resourceId: string; generationId: string; generationManifestSha256: string; activationRevision: number; attemptId: string | null };
+export type Base = { activationRevision: number; generationId: string; generationManifestSha256: string; reference: { type: "acceptance" | "adoption"; id: string } };
+export type Source = { sourceSha256: string; profileId: string; profileSha256: string; toolchainProfileSha256: string; adapterVersion: string; pagesDeploymentId: string };
+export type Envelope = { schemaVersion: 1; candidateId: string; idempotencyKey: string; writerEpoch: number; targetId: string; resourceId: string; operation: Operation; source: Source; expectedHead: Base | null; catalog: { utf8: string; byteLength: number; sha256: string }; inputsFingerprintSha256: string };
+export type Profile = {
+  schemaVersion: 1; profileId: string; profileVersion: string; purpose: "synthetic-local-only"; publishable: false; networkAllowed: false; realCredentialsAllowed: false;
+  targetId: string; resourceId: string; physicalGroupId: string; canonicalOrigin: string; pagesDeploymentId: string; adapterVersion: string; allowedOperations: Operation[];
+  supportedResourceProtocol: string; bootstrapAllowed: boolean; adoptionFixtureAllowed: boolean; clockOriginUtc: string;
+  limits: Record<string, number>; timingMs: Record<string, number>; mediaContentTypes: string[]; rangePolicy: string; conditionalGetPolicy: string;
+  manifestCacheControl: string; mediaCacheControl: string; authAudience: string; executionFenceAuthority: string; assertions: Record<string, false>;
+};
+export type Auth = { schemaVersion: 1; synthetic: true; authenticated: true; subjectId: string; principalType: "function" | "executor" | "system-recovery"; audience: string; targetId: string; resourceId: string; pagesDeploymentId: string | null; capabilities: string[]; issuedAt: string; expiresAt: string };
+export type Grant = { schemaVersion: 1; grantId: string; targetId: string; resourceId: string; attemptId: string; subjectId: string; grantRevision: number; fence: number; issuedAt: string; expiresAt: string; capabilities: Array<"reconcile" | "activate" | "prove" | "accept">; originalEnvelopeSha256: string };
+export type GrantRef = Pick<Grant, "grantId" | "grantRevision" | "fence">;
+export type Selection = { publicId: string; version: string } | null;
+export type Effect = { effectRef: string; previousActivationRevision: number; activationRevision: number; generationId: string; generationManifestSha256: string; attemptId: string };
+export type Prepared = { generationId: string; generationManifestSha256: string; catalogSha256: string; mediaInventorySha256: string };
+export type Proof = { canonicalOrigin: string; pagesDeploymentId: string; generationId: string; activationRevision: number; representationSha256: string; etag: string; readAuthorityRef: string; checkedAt: string; checkNonce: string; mediaStatus: "not-applicable" | "verified" };
+export type Bindings = Omit<Envelope, "schemaVersion" | "catalog"> & { attemptId: string; envelopeSha256: string };
+export type Receipt = { schemaVersion: 1; receiptId: string; originalBindings: Bindings; prepared: Prepared | null; activation: Omit<Effect, "generationId" | "generationManifestSha256" | "attemptId"> | null; proof: Proof | null; proofRevision: number };
+export type Ack = { acceptanceId: string; acceptedAt: string; targetId: string; resourceId: string; candidateId: string; attemptId: string; idempotencyKey: string; writerEpoch: number; receiptId: string; receiptSha256: string; previousActivationRevision: number; activationRevision: number; generationId: string; generationManifestSha256: string };
+export type OperationError = { code: string; operation: string; message: string; retryableOperation: boolean };
+export type Delivery = { schemaVersion: 1; responseId: string; disposition: "original" | "duplicate" | "recovered"; admitted: boolean; state: State | null; outcome: Outcome; receipt: Receipt | null; receiptSha256: string | null; systemAcceptance: Ack | null; error: { code: string; definitive: boolean; scope: "attempt"; message: string } | null; operationError: OperationError | null; queryBinding: { operation: "read-acceptance"; originalEnvelopeSha256: string; originalAttemptId: string } | null };
+export type PrivateRequest = { schemaVersion: 1; requestId: string; operation: "read-active" | "confirm-public" | "read-heads" | "read-acceptance" | "recover-attempt"; targetId: string; resourceId: string; requestedAt: string; payload: Record<string, Json> };
+export type PrivateResponse = { schemaVersion: 1; requestId: string; operation: string; targetId: string; resourceId: string; status: "ok" | "bootstrap" | "unavailable" | "denied" | "not-found" | "conflict"; data: Json; checkedAt: string | null; checkNonce: string | null; error: OperationError | null };
+export type MediaEvidence = { schemaVersion: 1; targetId: string; resourceId: string; head: Head; authorizationRevision: number; selected: Exclude<Selection, null>; representationSha256: string; checkedAt: string; checkNonce: string; media: { path: string; contentType: string; expectedByteLength: number; observedByteLength: number; expectedSha256: string; observedSha256: string; readStartedAt: string; readCompletedAt: string } };
+export type Selector = (items: readonly PublicItem[], origin: string, now: number) => PublicItem | null;
+export type Clock = () => number;
+export type AdminDecision = { id: string; role: "ADMIN"; targetId: string; resourceId: string; operation: Operation; publicIds: string[] };

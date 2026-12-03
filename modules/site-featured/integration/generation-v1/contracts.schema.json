@@ -1,0 +1,4065 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:norwyn:featured-generation:local:v1",
+  "title": "Ratified RC1–RC3.1 local generation contracts (not articles v1)",
+  "definitions": {
+    "selection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "publicId",
+        "version"
+      ],
+      "properties": {
+        "publicId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "version": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        }
+      }
+    },
+    "publicItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "versao_publicacao",
+        "tipo",
+        "status",
+        "titulo",
+        "descricao",
+        "imagem_url",
+        "imagem_alt",
+        "indicadores",
+        "cta_primario_label",
+        "cta_primario_url",
+        "cta_secundario_label",
+        "cta_secundario_url",
+        "inicio_em",
+        "fim_em",
+        "prioridade"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "versao_publicacao": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "tipo": {
+          "enum": [
+            "black-friday",
+            "aula-ao-vivo",
+            "evento",
+            "abertura-turma",
+            "lancamento",
+            "campanha"
+          ]
+        },
+        "status": {
+          "enum": [
+            "publicado"
+          ]
+        },
+        "titulo": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 180
+        },
+        "descricao": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 520
+        },
+        "imagem_url": {
+          "anyOf": [
+            {
+              "type": "string",
+              "maxLength": 128,
+              "pattern": "^/assets/destaques/[a-z0-9-]+\\.(webp|png|jpg|avif)$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "imagem_alt": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 160
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "indicadores": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 64
+          },
+          "maxItems": 3
+        },
+        "cta_primario_label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 44
+        },
+        "cta_primario_url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "cta_secundario_label": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 44
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "cta_secundario_url": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 1024
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "inicio_em": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{3})?Z$",
+          "format": "date-time"
+        },
+        "fim_em": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(?:\\.\\d{3})?Z$",
+          "format": "date-time"
+        },
+        "prioridade": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        }
+      }
+    },
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "resourceId",
+        "publicItem",
+        "mediaSha256",
+        "rightsRef",
+        "clinicalPolicyRef"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "enum": [
+            1
+          ]
+        },
+        "resourceId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "publicItem": {
+          "$ref": "#/definitions/publicItem"
+        },
+        "mediaSha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "rightsRef": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "clinicalPolicyRef": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "campaign": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "revisionId",
+        "approvedRevisionSha256",
+        "approvalRef",
+        "approval"
+      ],
+      "properties": {
+        "revisionId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "approvedRevisionSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "approvalRef": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "approval": {
+          "$ref": "#/definitions/approval"
+        }
+      }
+    },
+    "exclusion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "publicId",
+        "reason",
+        "decisionRef"
+      ],
+      "properties": {
+        "publicId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "reason": {
+          "enum": [
+            "paused"
+          ]
+        },
+        "decisionRef": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        }
+      }
+    },
+    "catalog": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "resourceId",
+        "campaigns",
+        "exclusions"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "enum": [
+            1
+          ]
+        },
+        "resourceId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "campaigns": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/campaign"
+          },
+          "maxItems": 32
+        },
+        "exclusions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/exclusion"
+          },
+          "maxItems": 32
+        }
+      }
+    },
+    "media": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256",
+        "byteLength",
+        "contentType"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^/assets/destaques/[a-z0-9-]+\\.(webp|png|jpg|avif)$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "byteLength": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "contentType": {
+          "enum": [
+            "image/png",
+            "image/jpeg",
+            "image/webp",
+            "image/avif"
+          ]
+        }
+      }
+    },
+    "inventory": {
+      "type": "array",
+      "items": {
+        "$ref": "#/definitions/media"
+      },
+      "maxItems": 32
+    },
+    "generation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "resourceId",
+        "generationId",
+        "catalogSha256",
+        "mediaInventorySha256"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "enum": [
+            1
+          ]
+        },
+        "resourceId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "generationId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "catalogSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "mediaInventorySha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "head": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "resourceId",
+        "generationId",
+        "generationManifestSha256",
+        "activationRevision",
+        "attemptId"
+      ],
+      "properties": {
+        "resourceId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "generationId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "generationManifestSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "activationRevision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "attemptId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "base": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "activationRevision",
+        "generationId",
+        "generationManifestSha256",
+        "reference"
+      ],
+      "properties": {
+        "activationRevision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "generationId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "generationManifestSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "reference": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "id"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "acceptance",
+                "adoption"
+              ]
+            },
+            "id": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            }
+          }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sourceSha256",
+        "profileId",
+        "profileSha256",
+        "toolchainProfileSha256",
+        "adapterVersion",
+        "pagesDeploymentId"
+      ],
+      "properties": {
+        "sourceSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "profileId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "profileSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "toolchainProfileSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "adapterVersion": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "pagesDeploymentId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        }
+      }
+    },
+    "catalogBytes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "utf8",
+        "byteLength",
+        "sha256"
+      ],
+      "properties": {
+        "utf8": {
+          "type": "string",
+          "maxLength": 262144
+        },
+        "byteLength": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "envelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "candidateId",
+        "idempotencyKey",
+        "writerEpoch",
+        "targetId",
+        "resourceId",
+        "operation",
+        "source",
+        "expectedHead",
+        "catalog",
+        "inputsFingerprintSha256"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "enum": [
+            1
+          ]
+        },
+        "candidateId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "writerEpoch": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "targetId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "resourceId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "operation": {
+          "enum": [
+            "publish",
+            "pause",
+            "resume"
+          ]
+        },
+        "source": {
+          "$ref": "#/definitions/source"
+        },
+        "expectedHead": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/base"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "catalog": {
+          "$ref": "#/definitions/catalogBytes"
+        },
+        "inputsFingerprintSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "bindings": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "candidateId",
+        "idempotencyKey",
+        "writerEpoch",
+        "targetId",
+        "resourceId",
+        "operation",
+        "source",
+        "expectedHead",
+        "inputsFingerprintSha256",
+        "attemptId",
+        "envelopeSha256"
+      ],
+      "properties": {
+        "candidateId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "writerEpoch": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "targetId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "resourceId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "operation": {
+          "enum": [
+            "publish",
+            "pause",
+            "resume"
+          ]
+        },
+        "source": {
+          "$ref": "#/definitions/source"
+        },
+        "expectedHead": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/base"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "inputsFingerprintSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "attemptId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "envelopeSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "prepared": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "generationId",
+        "generationManifestSha256",
+        "catalogSha256",
+        "mediaInventorySha256"
+      ],
+      "properties": {
+        "generationId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "generationManifestSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "catalogSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "mediaInventorySha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "activation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "previousActivationRevision",
+        "activationRevision",
+        "effectRef"
+      ],
+      "properties": {
+        "previousActivationRevision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "activationRevision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "effectRef": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        }
+      }
+    },
+    "effect": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "previousActivationRevision",
+        "activationRevision",
+        "effectRef",
+        "generationId",
+        "generationManifestSha256",
+        "attemptId"
+      ],
+      "properties": {
+        "previousActivationRevision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "activationRevision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "effectRef": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "generationId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "generationManifestSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "attemptId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        }
+      }
+    },
+    "proof": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "canonicalOrigin",
+        "pagesDeploymentId",
+        "generationId",
+        "activationRevision",
+        "representationSha256",
+        "etag",
+        "readAuthorityRef",
+        "checkedAt",
+        "checkNonce",
+        "mediaStatus"
+      ],
+      "properties": {
+        "canonicalOrigin": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1024
+        },
+        "pagesDeploymentId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "generationId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "activationRevision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "representationSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "etag": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "readAuthorityRef": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "checkedAt": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+          "format": "date-time"
+        },
+        "checkNonce": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,64}$"
+        },
+        "mediaStatus": {
+          "enum": [
+            "not-applicable",
+            "verified"
+          ]
+        }
+      }
+    },
+    "receipt": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "receiptId",
+        "originalBindings",
+        "prepared",
+        "activation",
+        "proof",
+        "proofRevision"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "enum": [
+            1
+          ]
+        },
+        "receiptId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "originalBindings": {
+          "$ref": "#/definitions/bindings"
+        },
+        "prepared": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/prepared"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "activation": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/activation"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "proof": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/proof"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "proofRevision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "ack": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "acceptanceId",
+        "acceptedAt",
+        "targetId",
+        "resourceId",
+        "candidateId",
+        "attemptId",
+        "idempotencyKey",
+        "writerEpoch",
+        "receiptId",
+        "receiptSha256",
+        "previousActivationRevision",
+        "activationRevision",
+        "generationId",
+        "generationManifestSha256"
+      ],
+      "properties": {
+        "acceptanceId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "acceptedAt": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+          "format": "date-time"
+        },
+        "targetId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "resourceId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "candidateId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "attemptId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "idempotencyKey": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "writerEpoch": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "receiptId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "receiptSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "previousActivationRevision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "activationRevision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "generationId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "generationManifestSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "operationError": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "operation",
+        "message",
+        "retryableOperation"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "operation": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "retryableOperation": {
+          "type": "boolean"
+        }
+      }
+    },
+    "attemptError": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "definitive",
+        "scope",
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "definitive": {
+          "type": "boolean"
+        },
+        "scope": {
+          "enum": [
+            "attempt"
+          ]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        }
+      }
+    },
+    "queryBinding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "operation",
+        "originalEnvelopeSha256",
+        "originalAttemptId"
+      ],
+      "properties": {
+        "operation": {
+          "enum": [
+            "read-acceptance"
+          ]
+        },
+        "originalEnvelopeSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "originalAttemptId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        }
+      }
+    },
+    "delivery": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "responseId",
+        "disposition",
+        "admitted",
+        "state",
+        "outcome",
+        "receipt",
+        "receiptSha256",
+        "systemAcceptance",
+        "error",
+        "operationError",
+        "queryBinding"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "enum": [
+            1
+          ]
+        },
+        "responseId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "disposition": {
+          "enum": [
+            "original",
+            "duplicate",
+            "recovered"
+          ]
+        },
+        "admitted": {
+          "type": "boolean"
+        },
+        "state": {
+          "anyOf": [
+            {
+              "enum": [
+                "validado",
+                "preparado",
+                "ativacao_reservada",
+                "ativado",
+                "a_conciliar",
+                "servido_verificado",
+                "confirmado_pelo_sistema"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "outcome": {
+          "enum": [
+            "progress",
+            "inconclusive",
+            "failed",
+            "awaiting-system-acceptance",
+            "accepted",
+            "rejected"
+          ]
+        },
+        "receipt": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/receipt"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "receiptSha256": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "systemAcceptance": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/ack"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "error": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/attemptError"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "operationError": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/operationError"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "queryBinding": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/queryBinding"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    },
+    "auth": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "synthetic",
+        "authenticated",
+        "subjectId",
+        "principalType",
+        "audience",
+        "targetId",
+        "resourceId",
+        "pagesDeploymentId",
+        "capabilities",
+        "issuedAt",
+        "expiresAt"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "enum": [
+            1
+          ]
+        },
+        "synthetic": {
+          "enum": [
+            true
+          ]
+        },
+        "authenticated": {
+          "enum": [
+            true
+          ]
+        },
+        "subjectId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "principalType": {
+          "enum": [
+            "function",
+            "executor",
+            "system-recovery"
+          ]
+        },
+        "audience": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "targetId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "resourceId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "pagesDeploymentId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "read-active",
+              "confirm-public",
+              "read-heads",
+              "read-acceptance",
+              "recover-attempt"
+            ]
+          },
+          "maxItems": 5
+        },
+        "issuedAt": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+          "format": "date-time"
+        },
+        "expiresAt": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+          "format": "date-time"
+        }
+      }
+    },
+    "grant": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "grantId",
+        "targetId",
+        "resourceId",
+        "attemptId",
+        "subjectId",
+        "grantRevision",
+        "fence",
+        "issuedAt",
+        "expiresAt",
+        "capabilities",
+        "originalEnvelopeSha256"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "enum": [
+            1
+          ]
+        },
+        "grantId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "targetId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "resourceId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "attemptId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "subjectId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "grantRevision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "fence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "issuedAt": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+          "format": "date-time"
+        },
+        "expiresAt": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+          "format": "date-time"
+        },
+        "capabilities": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "reconcile",
+              "activate",
+              "prove",
+              "accept"
+            ]
+          },
+          "maxItems": 4
+        },
+        "originalEnvelopeSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        }
+      }
+    },
+    "grantRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "grantId",
+        "grantRevision",
+        "fence"
+      ],
+      "properties": {
+        "grantId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "grantRevision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "fence": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        }
+      }
+    },
+    "privateRequest": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "requestId",
+            "operation",
+            "targetId",
+            "resourceId",
+            "requestedAt",
+            "payload"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "enum": [
+                1
+              ]
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "operation": {
+              "enum": [
+                "read-active"
+              ]
+            },
+            "targetId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "resourceId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "requestedAt": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+              "format": "date-time"
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "pagesDeploymentId",
+                "checkNonce"
+              ],
+              "properties": {
+                "pagesDeploymentId": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+                },
+                "checkNonce": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "requestId",
+            "operation",
+            "targetId",
+            "resourceId",
+            "requestedAt",
+            "payload"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "enum": [
+                1
+              ]
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "operation": {
+              "enum": [
+                "confirm-public"
+              ]
+            },
+            "targetId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "resourceId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "requestedAt": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+              "format": "date-time"
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "pagesDeploymentId",
+                "checkNonce",
+                "expectedActiveHead",
+                "authorizationRevision",
+                "selected",
+                "representationSha256",
+                "mediaPath",
+                "method"
+              ],
+              "properties": {
+                "pagesDeploymentId": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+                },
+                "checkNonce": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9_-]{1,64}$"
+                },
+                "expectedActiveHead": {
+                  "$ref": "#/definitions/head"
+                },
+                "authorizationRevision": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "selected": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/definitions/selection"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "representationSha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "mediaPath": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "maxLength": 128,
+                      "pattern": "^/assets/destaques/[a-z0-9-]+\\.(webp|png|jpg|avif)$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "method": {
+                  "enum": [
+                    "GET",
+                    "HEAD"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "requestId",
+            "operation",
+            "targetId",
+            "resourceId",
+            "requestedAt",
+            "payload"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "enum": [
+                1
+              ]
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "operation": {
+              "enum": [
+                "read-heads"
+              ]
+            },
+            "targetId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "resourceId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "requestedAt": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+              "format": "date-time"
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [],
+              "properties": {}
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "requestId",
+            "operation",
+            "targetId",
+            "resourceId",
+            "requestedAt",
+            "payload"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "enum": [
+                1
+              ]
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "operation": {
+              "enum": [
+                "read-acceptance"
+              ]
+            },
+            "targetId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "resourceId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "requestedAt": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+              "format": "date-time"
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "candidateId",
+                "attemptId",
+                "idempotencyKey",
+                "originalWriterEpoch",
+                "envelopeSha256",
+                "inputsFingerprintSha256",
+                "receiptId",
+                "receiptSha256"
+              ],
+              "properties": {
+                "candidateId": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+                },
+                "attemptId": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+                },
+                "idempotencyKey": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+                },
+                "originalWriterEpoch": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "envelopeSha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "inputsFingerprintSha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "receiptId": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+                },
+                "receiptSha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "requestId",
+            "operation",
+            "targetId",
+            "resourceId",
+            "requestedAt",
+            "payload"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "enum": [
+                1
+              ]
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "operation": {
+              "enum": [
+                "recover-attempt"
+              ]
+            },
+            "targetId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "resourceId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "requestedAt": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+              "format": "date-time"
+            },
+            "payload": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "candidateId",
+                "attemptId",
+                "idempotencyKey",
+                "originalWriterEpoch",
+                "envelopeSha256",
+                "inputsFingerprintSha256",
+                "expectedGrantRevision"
+              ],
+              "properties": {
+                "candidateId": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+                },
+                "attemptId": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+                },
+                "idempotencyKey": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+                },
+                "originalWriterEpoch": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "envelopeSha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "inputsFingerprintSha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "expectedGrantRevision": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "authorization": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "revision",
+        "allowedRevisions",
+        "authorizedMedia"
+      ],
+      "properties": {
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "allowedRevisions": {
+          "type": "array",
+          "items": {
+            "$ref": "#/definitions/selection"
+          },
+          "maxItems": 32
+        },
+        "authorizedMedia": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "publicId",
+              "version",
+              "path",
+              "sha256"
+            ],
+            "properties": {
+              "publicId": {
+                "type": "string",
+                "maxLength": 64,
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+              },
+              "version": {
+                "type": "string",
+                "maxLength": 64,
+                "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+              },
+              "path": {
+                "type": "string",
+                "maxLength": 128,
+                "pattern": "^/assets/destaques/[a-z0-9-]+\\.(webp|png|jpg|avif)$"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[a-f0-9]{64}$"
+              }
+            }
+          },
+          "maxItems": 32
+        }
+      }
+    },
+    "privateResponse": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "requestId",
+            "operation",
+            "targetId",
+            "resourceId",
+            "status",
+            "data",
+            "checkedAt",
+            "checkNonce",
+            "error"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "enum": [
+                1
+              ]
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "operation": {
+              "enum": [
+                "read-active"
+              ]
+            },
+            "targetId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "resourceId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "status": {
+              "enum": [
+                "ok"
+              ]
+            },
+            "data": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "head",
+                "authorization",
+                "readAuthorityRef"
+              ],
+              "properties": {
+                "head": {
+                  "$ref": "#/definitions/head"
+                },
+                "authorization": {
+                  "$ref": "#/definitions/authorization"
+                },
+                "readAuthorityRef": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+                }
+              }
+            },
+            "checkedAt": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+              "format": "date-time"
+            },
+            "checkNonce": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,64}$"
+            },
+            "error": {
+              "enum": [
+                null
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "requestId",
+            "operation",
+            "targetId",
+            "resourceId",
+            "status",
+            "data",
+            "checkedAt",
+            "checkNonce",
+            "error"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "enum": [
+                1
+              ]
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "operation": {
+              "enum": [
+                "read-active"
+              ]
+            },
+            "targetId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "resourceId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "status": {
+              "enum": [
+                "bootstrap"
+              ]
+            },
+            "data": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "head",
+                "authorization",
+                "readAuthorityRef"
+              ],
+              "properties": {
+                "head": {
+                  "enum": [
+                    null
+                  ]
+                },
+                "authorization": {
+                  "enum": [
+                    null
+                  ]
+                },
+                "readAuthorityRef": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+                }
+              }
+            },
+            "checkedAt": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+              "format": "date-time"
+            },
+            "checkNonce": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,64}$"
+            },
+            "error": {
+              "enum": [
+                null
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "requestId",
+            "operation",
+            "targetId",
+            "resourceId",
+            "status",
+            "data",
+            "checkedAt",
+            "checkNonce",
+            "error"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "enum": [
+                1
+              ]
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "operation": {
+              "enum": [
+                "confirm-public"
+              ]
+            },
+            "targetId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "resourceId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "status": {
+              "enum": [
+                "ok"
+              ]
+            },
+            "data": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "head",
+                "authorizationRevision",
+                "selected",
+                "representationSha256",
+                "etag",
+                "readAuthorityRef",
+                "media"
+              ],
+              "properties": {
+                "head": {
+                  "$ref": "#/definitions/head"
+                },
+                "authorizationRevision": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                },
+                "selected": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/definitions/selection"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "representationSha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                },
+                "etag": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 128
+                },
+                "readAuthorityRef": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+                },
+                "media": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "path",
+                        "sha256",
+                        "byteLength",
+                        "contentType",
+                        "allowed"
+                      ],
+                      "properties": {
+                        "path": {
+                          "type": "string",
+                          "maxLength": 128,
+                          "pattern": "^/assets/destaques/[a-z0-9-]+\\.(webp|png|jpg|avif)$"
+                        },
+                        "sha256": {
+                          "type": "string",
+                          "pattern": "^[a-f0-9]{64}$"
+                        },
+                        "byteLength": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 9007199254740991
+                        },
+                        "contentType": {
+                          "enum": [
+                            "image/png",
+                            "image/jpeg",
+                            "image/webp",
+                            "image/avif"
+                          ]
+                        },
+                        "allowed": {
+                          "enum": [
+                            true
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            },
+            "checkedAt": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+              "format": "date-time"
+            },
+            "checkNonce": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9_-]{1,64}$"
+            },
+            "error": {
+              "enum": [
+                null
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "requestId",
+            "operation",
+            "targetId",
+            "resourceId",
+            "status",
+            "data",
+            "checkedAt",
+            "checkNonce",
+            "error"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "enum": [
+                1
+              ]
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "operation": {
+              "enum": [
+                "read-heads"
+              ]
+            },
+            "targetId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "resourceId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "status": {
+              "enum": [
+                "ok"
+              ]
+            },
+            "data": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "activeHead",
+                "confirmedHead",
+                "pendingAttemptId",
+                "authorizationRevision"
+              ],
+              "properties": {
+                "activeHead": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/definitions/head"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "confirmedHead": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/definitions/base"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "pendingAttemptId": {
+                  "anyOf": [
+                    {
+                      "type": "string",
+                      "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "authorizationRevision": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 9007199254740991
+                }
+              }
+            },
+            "checkedAt": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+              "format": "date-time"
+            },
+            "checkNonce": {
+              "enum": [
+                null
+              ]
+            },
+            "error": {
+              "enum": [
+                null
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "requestId",
+            "operation",
+            "targetId",
+            "resourceId",
+            "status",
+            "data",
+            "checkedAt",
+            "checkNonce",
+            "error"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "enum": [
+                1
+              ]
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "operation": {
+              "enum": [
+                "read-acceptance"
+              ]
+            },
+            "targetId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "resourceId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "status": {
+              "enum": [
+                "ok"
+              ]
+            },
+            "data": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "historicalResponse"
+              ],
+              "properties": {
+                "historicalResponse": {
+                  "$ref": "#/definitions/delivery"
+                }
+              }
+            },
+            "checkedAt": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+              "format": "date-time"
+            },
+            "checkNonce": {
+              "enum": [
+                null
+              ]
+            },
+            "error": {
+              "enum": [
+                null
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "requestId",
+            "operation",
+            "targetId",
+            "resourceId",
+            "status",
+            "data",
+            "checkedAt",
+            "checkNonce",
+            "error"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "enum": [
+                1
+              ]
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "operation": {
+              "enum": [
+                "recover-attempt"
+              ]
+            },
+            "targetId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "resourceId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "status": {
+              "enum": [
+                "ok"
+              ]
+            },
+            "data": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "grant",
+                "resolution",
+                "effect",
+                "historicalAcceptance"
+              ],
+              "properties": {
+                "grant": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/definitions/grant"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "resolution": {
+                  "enum": [
+                    "continue-same-attempt",
+                    "effect-recorded",
+                    "already-accepted"
+                  ]
+                },
+                "effect": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/definitions/effect"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "historicalAcceptance": {
+                  "anyOf": [
+                    {
+                      "$ref": "#/definitions/ack"
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              }
+            },
+            "checkedAt": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+              "format": "date-time"
+            },
+            "checkNonce": {
+              "enum": [
+                null
+              ]
+            },
+            "error": {
+              "enum": [
+                null
+              ]
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "requestId",
+            "operation",
+            "targetId",
+            "resourceId",
+            "status",
+            "data",
+            "checkedAt",
+            "checkNonce",
+            "error"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "enum": [
+                1
+              ]
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "operation": {
+              "enum": [
+                "read-active"
+              ]
+            },
+            "targetId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "resourceId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "status": {
+              "enum": [
+                "unavailable"
+              ]
+            },
+            "data": {
+              "enum": [
+                null
+              ]
+            },
+            "checkedAt": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "checkNonce": {
+              "enum": [
+                null
+              ]
+            },
+            "error": {
+              "$ref": "#/definitions/operationError"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "requestId",
+            "operation",
+            "targetId",
+            "resourceId",
+            "status",
+            "data",
+            "checkedAt",
+            "checkNonce",
+            "error"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "enum": [
+                1
+              ]
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "operation": {
+              "enum": [
+                "read-active"
+              ]
+            },
+            "targetId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "resourceId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "status": {
+              "enum": [
+                "denied"
+              ]
+            },
+            "data": {
+              "enum": [
+                null
+              ]
+            },
+            "checkedAt": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "checkNonce": {
+              "enum": [
+                null
+              ]
+            },
+            "error": {
+              "$ref": "#/definitions/operationError"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "requestId",
+            "operation",
+            "targetId",
+            "resourceId",
+            "status",
+            "data",
+            "checkedAt",
+            "checkNonce",
+            "error"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "enum": [
+                1
+              ]
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "operation": {
+              "enum": [
+                "read-active"
+              ]
+            },
+            "targetId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "resourceId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "status": {
+              "enum": [
+                "not-found"
+              ]
+            },
+            "data": {
+              "enum": [
+                null
+              ]
+            },
+            "checkedAt": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "checkNonce": {
+              "enum": [
+                null
+              ]
+            },
+            "error": {
+              "$ref": "#/definitions/operationError"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "requestId",
+            "operation",
+            "targetId",
+            "resourceId",
+            "status",
+            "data",
+            "checkedAt",
+            "checkNonce",
+            "error"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "enum": [
+                1
+              ]
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "operation": {
+              "enum": [
+                "read-active"
+              ]
+            },
+            "targetId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "resourceId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "status": {
+              "enum": [
+                "conflict"
+              ]
+            },
+            "data": {
+              "enum": [
+                null
+              ]
+            },
+            "checkedAt": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "checkNonce": {
+              "enum": [
+                null
+              ]
+            },
+            "error": {
+              "$ref": "#/definitions/operationError"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "requestId",
+            "operation",
+            "targetId",
+            "resourceId",
+            "status",
+            "data",
+            "checkedAt",
+            "checkNonce",
+            "error"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "enum": [
+                1
+              ]
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "operation": {
+              "enum": [
+                "confirm-public"
+              ]
+            },
+            "targetId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "resourceId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "status": {
+              "enum": [
+                "unavailable"
+              ]
+            },
+            "data": {
+              "enum": [
+                null
+              ]
+            },
+            "checkedAt": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "checkNonce": {
+              "enum": [
+                null
+              ]
+            },
+            "error": {
+              "$ref": "#/definitions/operationError"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "requestId",
+            "operation",
+            "targetId",
+            "resourceId",
+            "status",
+            "data",
+            "checkedAt",
+            "checkNonce",
+            "error"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "enum": [
+                1
+              ]
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "operation": {
+              "enum": [
+                "confirm-public"
+              ]
+            },
+            "targetId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "resourceId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "status": {
+              "enum": [
+                "denied"
+              ]
+            },
+            "data": {
+              "enum": [
+                null
+              ]
+            },
+            "checkedAt": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "checkNonce": {
+              "enum": [
+                null
+              ]
+            },
+            "error": {
+              "$ref": "#/definitions/operationError"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "requestId",
+            "operation",
+            "targetId",
+            "resourceId",
+            "status",
+            "data",
+            "checkedAt",
+            "checkNonce",
+            "error"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "enum": [
+                1
+              ]
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "operation": {
+              "enum": [
+                "confirm-public"
+              ]
+            },
+            "targetId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "resourceId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "status": {
+              "enum": [
+                "not-found"
+              ]
+            },
+            "data": {
+              "enum": [
+                null
+              ]
+            },
+            "checkedAt": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "checkNonce": {
+              "enum": [
+                null
+              ]
+            },
+            "error": {
+              "$ref": "#/definitions/operationError"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "requestId",
+            "operation",
+            "targetId",
+            "resourceId",
+            "status",
+            "data",
+            "checkedAt",
+            "checkNonce",
+            "error"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "enum": [
+                1
+              ]
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "operation": {
+              "enum": [
+                "confirm-public"
+              ]
+            },
+            "targetId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "resourceId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "status": {
+              "enum": [
+                "conflict"
+              ]
+            },
+            "data": {
+              "enum": [
+                null
+              ]
+            },
+            "checkedAt": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "checkNonce": {
+              "enum": [
+                null
+              ]
+            },
+            "error": {
+              "$ref": "#/definitions/operationError"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "requestId",
+            "operation",
+            "targetId",
+            "resourceId",
+            "status",
+            "data",
+            "checkedAt",
+            "checkNonce",
+            "error"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "enum": [
+                1
+              ]
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "operation": {
+              "enum": [
+                "read-heads"
+              ]
+            },
+            "targetId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "resourceId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "status": {
+              "enum": [
+                "unavailable"
+              ]
+            },
+            "data": {
+              "enum": [
+                null
+              ]
+            },
+            "checkedAt": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "checkNonce": {
+              "enum": [
+                null
+              ]
+            },
+            "error": {
+              "$ref": "#/definitions/operationError"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "requestId",
+            "operation",
+            "targetId",
+            "resourceId",
+            "status",
+            "data",
+            "checkedAt",
+            "checkNonce",
+            "error"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "enum": [
+                1
+              ]
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "operation": {
+              "enum": [
+                "read-heads"
+              ]
+            },
+            "targetId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "resourceId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "status": {
+              "enum": [
+                "denied"
+              ]
+            },
+            "data": {
+              "enum": [
+                null
+              ]
+            },
+            "checkedAt": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "checkNonce": {
+              "enum": [
+                null
+              ]
+            },
+            "error": {
+              "$ref": "#/definitions/operationError"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "requestId",
+            "operation",
+            "targetId",
+            "resourceId",
+            "status",
+            "data",
+            "checkedAt",
+            "checkNonce",
+            "error"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "enum": [
+                1
+              ]
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "operation": {
+              "enum": [
+                "read-heads"
+              ]
+            },
+            "targetId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "resourceId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "status": {
+              "enum": [
+                "not-found"
+              ]
+            },
+            "data": {
+              "enum": [
+                null
+              ]
+            },
+            "checkedAt": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "checkNonce": {
+              "enum": [
+                null
+              ]
+            },
+            "error": {
+              "$ref": "#/definitions/operationError"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "requestId",
+            "operation",
+            "targetId",
+            "resourceId",
+            "status",
+            "data",
+            "checkedAt",
+            "checkNonce",
+            "error"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "enum": [
+                1
+              ]
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "operation": {
+              "enum": [
+                "read-heads"
+              ]
+            },
+            "targetId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "resourceId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "status": {
+              "enum": [
+                "conflict"
+              ]
+            },
+            "data": {
+              "enum": [
+                null
+              ]
+            },
+            "checkedAt": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "checkNonce": {
+              "enum": [
+                null
+              ]
+            },
+            "error": {
+              "$ref": "#/definitions/operationError"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "requestId",
+            "operation",
+            "targetId",
+            "resourceId",
+            "status",
+            "data",
+            "checkedAt",
+            "checkNonce",
+            "error"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "enum": [
+                1
+              ]
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "operation": {
+              "enum": [
+                "read-acceptance"
+              ]
+            },
+            "targetId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "resourceId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "status": {
+              "enum": [
+                "unavailable"
+              ]
+            },
+            "data": {
+              "enum": [
+                null
+              ]
+            },
+            "checkedAt": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "checkNonce": {
+              "enum": [
+                null
+              ]
+            },
+            "error": {
+              "$ref": "#/definitions/operationError"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "requestId",
+            "operation",
+            "targetId",
+            "resourceId",
+            "status",
+            "data",
+            "checkedAt",
+            "checkNonce",
+            "error"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "enum": [
+                1
+              ]
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "operation": {
+              "enum": [
+                "read-acceptance"
+              ]
+            },
+            "targetId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "resourceId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "status": {
+              "enum": [
+                "denied"
+              ]
+            },
+            "data": {
+              "enum": [
+                null
+              ]
+            },
+            "checkedAt": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "checkNonce": {
+              "enum": [
+                null
+              ]
+            },
+            "error": {
+              "$ref": "#/definitions/operationError"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "requestId",
+            "operation",
+            "targetId",
+            "resourceId",
+            "status",
+            "data",
+            "checkedAt",
+            "checkNonce",
+            "error"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "enum": [
+                1
+              ]
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "operation": {
+              "enum": [
+                "read-acceptance"
+              ]
+            },
+            "targetId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "resourceId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "status": {
+              "enum": [
+                "not-found"
+              ]
+            },
+            "data": {
+              "enum": [
+                null
+              ]
+            },
+            "checkedAt": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "checkNonce": {
+              "enum": [
+                null
+              ]
+            },
+            "error": {
+              "$ref": "#/definitions/operationError"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "requestId",
+            "operation",
+            "targetId",
+            "resourceId",
+            "status",
+            "data",
+            "checkedAt",
+            "checkNonce",
+            "error"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "enum": [
+                1
+              ]
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "operation": {
+              "enum": [
+                "read-acceptance"
+              ]
+            },
+            "targetId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "resourceId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "status": {
+              "enum": [
+                "conflict"
+              ]
+            },
+            "data": {
+              "enum": [
+                null
+              ]
+            },
+            "checkedAt": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "checkNonce": {
+              "enum": [
+                null
+              ]
+            },
+            "error": {
+              "$ref": "#/definitions/operationError"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "requestId",
+            "operation",
+            "targetId",
+            "resourceId",
+            "status",
+            "data",
+            "checkedAt",
+            "checkNonce",
+            "error"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "enum": [
+                1
+              ]
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "operation": {
+              "enum": [
+                "recover-attempt"
+              ]
+            },
+            "targetId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "resourceId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "status": {
+              "enum": [
+                "unavailable"
+              ]
+            },
+            "data": {
+              "enum": [
+                null
+              ]
+            },
+            "checkedAt": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "checkNonce": {
+              "enum": [
+                null
+              ]
+            },
+            "error": {
+              "$ref": "#/definitions/operationError"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "requestId",
+            "operation",
+            "targetId",
+            "resourceId",
+            "status",
+            "data",
+            "checkedAt",
+            "checkNonce",
+            "error"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "enum": [
+                1
+              ]
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "operation": {
+              "enum": [
+                "recover-attempt"
+              ]
+            },
+            "targetId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "resourceId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "status": {
+              "enum": [
+                "denied"
+              ]
+            },
+            "data": {
+              "enum": [
+                null
+              ]
+            },
+            "checkedAt": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "checkNonce": {
+              "enum": [
+                null
+              ]
+            },
+            "error": {
+              "$ref": "#/definitions/operationError"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "requestId",
+            "operation",
+            "targetId",
+            "resourceId",
+            "status",
+            "data",
+            "checkedAt",
+            "checkNonce",
+            "error"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "enum": [
+                1
+              ]
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "operation": {
+              "enum": [
+                "recover-attempt"
+              ]
+            },
+            "targetId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "resourceId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "status": {
+              "enum": [
+                "not-found"
+              ]
+            },
+            "data": {
+              "enum": [
+                null
+              ]
+            },
+            "checkedAt": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "checkNonce": {
+              "enum": [
+                null
+              ]
+            },
+            "error": {
+              "$ref": "#/definitions/operationError"
+            }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "schemaVersion",
+            "requestId",
+            "operation",
+            "targetId",
+            "resourceId",
+            "status",
+            "data",
+            "checkedAt",
+            "checkNonce",
+            "error"
+          ],
+          "properties": {
+            "schemaVersion": {
+              "enum": [
+                1
+              ]
+            },
+            "requestId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "operation": {
+              "enum": [
+                "recover-attempt"
+              ]
+            },
+            "targetId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "resourceId": {
+              "type": "string",
+              "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+            },
+            "status": {
+              "enum": [
+                "conflict"
+              ]
+            },
+            "data": {
+              "enum": [
+                null
+              ]
+            },
+            "checkedAt": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+                  "format": "date-time"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "checkNonce": {
+              "enum": [
+                null
+              ]
+            },
+            "error": {
+              "$ref": "#/definitions/operationError"
+            }
+          }
+        }
+      ]
+    },
+    "mediaEvidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schemaVersion",
+        "targetId",
+        "resourceId",
+        "head",
+        "authorizationRevision",
+        "selected",
+        "representationSha256",
+        "checkedAt",
+        "checkNonce",
+        "media"
+      ],
+      "properties": {
+        "schemaVersion": {
+          "enum": [
+            1
+          ]
+        },
+        "targetId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "resourceId": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9:_.-]{1,128}$"
+        },
+        "head": {
+          "$ref": "#/definitions/head"
+        },
+        "authorizationRevision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "selected": {
+          "$ref": "#/definitions/selection"
+        },
+        "representationSha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "checkedAt": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+          "format": "date-time"
+        },
+        "checkNonce": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_-]{1,64}$"
+        },
+        "media": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "contentType",
+            "expectedByteLength",
+            "observedByteLength",
+            "expectedSha256",
+            "observedSha256",
+            "readStartedAt",
+            "readCompletedAt"
+          ],
+          "properties": {
+            "path": {
+              "type": "string",
+              "maxLength": 128,
+              "pattern": "^/assets/destaques/[a-z0-9-]+\\.(webp|png|jpg|avif)$"
+            },
+            "contentType": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 64
+            },
+            "expectedByteLength": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "observedByteLength": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "expectedSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "observedSha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            },
+            "readStartedAt": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+              "format": "date-time"
+            },
+            "readCompletedAt": {
+              "type": "string",
+              "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}\\.\\d{3}Z$",
+              "format": "date-time"
+            }
+          }
+        }
+      }
+    },
+    "profile": {
+      "const": {
+        "schemaVersion": 1,
+        "profileId": "fixture-featured-local-rc2-v1",
+        "profileVersion": "1.0.0-local-rc2",
+        "purpose": "synthetic-local-only",
+        "publishable": false,
+        "networkAllowed": false,
+        "realCredentialsAllowed": false,
+        "targetId": "fixture-target-rc2",
+        "resourceId": "fixture-featured-rc2",
+        "physicalGroupId": "fixture-shared-pages-r2",
+        "canonicalOrigin": "https://juliana.example",
+        "pagesDeploymentId": "fixture-pages-rc2",
+        "adapterVersion": "1.0.0-local-rc2",
+        "allowedOperations": [
+          "publish",
+          "pause",
+          "resume"
+        ],
+        "supportedResourceProtocol": "featured-generation/v1",
+        "bootstrapAllowed": true,
+        "adoptionFixtureAllowed": true,
+        "clockOriginUtc": "2026-12-01T12:30:00.000Z",
+        "limits": {
+          "submissionBytes": 524288,
+          "catalogBytes": 262144,
+          "receiptBytes": 131072,
+          "privateRequestBytes": 16384,
+          "privateResponseBytes": 131072,
+          "campaigns": 32,
+          "exclusions": 32,
+          "mediaItems": 32,
+          "mediaBytesPerItem": 262144,
+          "mediaTotalBytes": 2097152,
+          "imageMinWidth": 1,
+          "imageMinHeight": 1,
+          "imageMaxWidth": 2048,
+          "imageMaxHeight": 2048,
+          "imageMaxPixels": 4194304,
+          "opaqueIdChars": 128,
+          "nonceChars": 64,
+          "sanitizedMessageChars": 240
+        },
+        "timingMs": {
+          "lease": 30000,
+          "authContextLifetime": 600000,
+          "authClockSkew": 0,
+          "privateCallDeadline": 750,
+          "publicRequestDeadline": 2500,
+          "requestClockSkew": 1000,
+          "publicFreshnessMaxAge": 2500,
+          "publicFutureSkew": 1000,
+          "acceptanceProofMaxAge": 300000,
+          "acceptanceProofFutureSkew": 60000,
+          "visiblePolling": 60000,
+          "normalPauseObjective": 65000,
+          "fallbackMaxAge": 900000
+        },
+        "mediaContentTypes": [
+          "image/png",
+          "image/jpeg",
+          "image/webp",
+          "image/avif"
+        ],
+        "rangePolicy": "ignore-and-return-authorized-full-200",
+        "conditionalGetPolicy": "no-304",
+        "manifestCacheControl": "no-store",
+        "mediaCacheControl": "no-store",
+        "authAudience": "norwyn.featured.local.v1",
+        "executionFenceAuthority": "injected-coordinator-model",
+        "assertions": {
+          "databaseConcurrencyProven": false,
+          "durableJournalProven": false,
+          "runtimePerformanceProven": false,
+          "remoteIdentityApproved": false
+        }
+      }
+    },
+    "representation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_version",
+        "destaque"
+      ],
+      "properties": {
+        "schema_version": {
+          "enum": [
+            1
+          ]
+        },
+        "destaque": {
+          "anyOf": [
+            {
+              "$ref": "#/definitions/publicItem"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      }
+    }
+  }
+}
